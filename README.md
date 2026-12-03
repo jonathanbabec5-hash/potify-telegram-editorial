@@ -4,7 +4,7 @@
 
 | If you are… | Start here | Try this |
 | --- | --- | --- |
-| An editor | [Inspect the offline review utility](src/review.py) | Compare a formatting change with a meaningful edit. |
+| An editor | [Compare two example drafts](#setup-and-usage) | Compare a formatting change with a meaningful edit. |
 | A developer | [Read fingerprint tests](tests/test_review.py) | Trace the synthetic duplicate examples. |
 | An operations contributor | [Explore the workflow library](https://github.com/jonathanbabec5-hash/potify-operations-workflow) | Review approval states separately from text matching. |
 
@@ -25,7 +25,12 @@ Try a line-break-only edit, then change the meaning of one word. Report what mat
 Python 3.10 or newer. The project uses the standard library.
 
 ```sh
+python3 src/review.py examples/draft.txt examples/draft-reflowed.txt
+# Same text
+python3 src/review.py examples/draft.txt examples/draft-edited.txt
+# Changed text
 python3 src/review.py examples/draft.txt
+# Prints the original single-file SHA-256 fingerprint.
 ```
 
 Check a fictional draft locally. 
@@ -36,7 +41,7 @@ The two original bot releases share a posting implementation. This edition prese
 
 ### Verification
 
-Three offline fingerprint tests passed, covering whitespace normalization, material edits and empty input.
+The offline checks cover normalized text, material edits, empty input and the command-line examples.
 
 ```sh
 python3 -m unittest discover -s tests
@@ -44,7 +49,7 @@ python3 -m unittest discover -s tests
 
 ### Release scope
 
-The historical starter describes automated posting. The shipped review tool is offline. Current publishing remains subject to Chance’s approval. potify_telegram_bot_starter.zip and potify_telegram_iphone_kit.zip. Original Python bot, dependency list and project brief are retained as inert historical reference files. The active local CLI only fingerprints user-supplied text.
+The historical starter describes automated posting. The shipped review tool is offline. Current publishing remains subject to Chance’s approval. potify_telegram_bot_starter.zip and potify_telegram_iphone_kit.zip. Original Python bot, dependency list and project brief are retained as inert historical reference files. The local CLI fingerprints or compares the supplied files.
 
 [Technical whitepaper](docs/WHITEPAPER.md) · [Marketing and sales plan](docs/MARKETING.md) · [Dated developer log](docs/BUILD-LOG.md)
 
