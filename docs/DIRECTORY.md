@@ -9,6 +9,8 @@ potify-telegram-editorial/
 │   ├── WHITEPAPER.md
 │   └── source.json
 ├── examples/
+│   ├── draft-edited.txt
+│   ├── draft-reflowed.txt
 │   └── draft.txt
 ├── reference/
 │   ├── bot.py.txt
